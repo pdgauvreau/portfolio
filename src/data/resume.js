@@ -1,17 +1,17 @@
 // Single source of truth for the site. Dates are 'YYYY-MM'; `end: null` means ongoing.
 
-export const TODAY = '2026-09';
+export const TODAY = '2026-12';
 
 export const profile = {
   name: 'Paul Gauvreau',
   role: 'Software developer',
-  location: 'Salt Lake City, Utah',
+  location: 'San Diego, CA',
   email: 'pdgauvreau@gmail.com',
   linkedin: 'https://www.linkedin.com/in/paul-gauvreau/',
   github: 'https://github.com/pdgauvreau',
   resume: 'Paul_Gauvreau_Resume.pdf',
   intro:
-    "I'm finishing a B.S. in Software Development at the University of Utah this December. Right now I'm at Milliman, writing C# and .NET for financial risk systems. I'm looking for a new grad software developer role.",
+    "New grad software developer (B.S. Software Development, University of Utah, December 2026). I ship full-stack and mobile products end to end, run an 18-agent AI team that writes code through pull requests I review, and interned on C#/.NET financial risk systems at Milliman.",
 };
 
 export const experience = [
@@ -22,30 +22,50 @@ export const experience = [
     role: 'Software Developer Intern, Financial Risk Management',
     start: '2026-05',
     end: '2026-08',
-    impact: 'Shipped production C#/.NET components inside a live risk-modeling platform used for real trading operations.',
+    impact: 'Cut a trader-facing page from ~15 seconds to ~3.4 seconds and helped a 3-person team ship 3 services in 5 weeks against a 12-week plan.',
     points: [
-      'Design, implement, and test production components in C# and .NET alongside senior engineers.',
-      'Apply .NET remoting over TCP for communication between risk-modeling services.',
-      'Work within a cross-functional team on systems supporting risk modeling and trading operations.',
+      'Cut load time on the Milliman Home page used by FRM traders from ~15 seconds to ~3.4 seconds by building a DataCacheT object that cached file statuses locally.',
+      'Prevented daytime service downtime by extending a threaded FileSystemWatcher service so new files and file-event rules could be added without a restart.',
+      "Wrote markdown context documents for Friday, Milliman's internal coding agent, so it generated services in the team's conventions and reused a codebase of hundreds of thousands of lines.",
+      'Worked in C# and .NET (TCP remoting) within a Scrum team using Azure Boards and biweekly sprints.',
     ],
-    stack: ['C#', '.NET', 'TCP', 'Fintech'],
+    stack: ['C#', '.NET', 'TCP remoting', 'Azure Boards'],
+  },
+];
+
+export const earlierExperience = [
+  {
+    org: 'Catholic Answers',
+    role: 'Information Technology Intern',
+    when: 'May 2025 – July 2025',
+    note: 'Replaced 7 manual reports with one automated Salesforce dashboard for the Marketing and Development directors.',
+  },
+  {
+    org: 'HelloI',
+    role: 'Student Developer',
+    when: 'Jan 2025 – July 2025',
+    note: 'Built a Python desktop app that captures dual-channel audio for transcription, from requirements through deployment.',
   },
 ];
 
 export const projects = [
   {
-    id: 'highlandllc',
+    id: 'degreemap',
     track: 'project',
-    org: 'Highland LLC',
-    role: 'Founder',
-    url: 'https://highland-llc.vercel.app/',
-    impact: 'An investing club for my family, built as an immersive AI-generated experience rather than a plain dashboard.',
+    org: 'DegreeMap',
+    role: 'Senior capstone · Front-end developer',
+    award: 'Goldman Sachs Choice Award',
+    url: 'https://degreemap.netlify.app/',
+    start: '2026-08',
+    end: '2026-12',
+    impact: 'A degree planner for University of Utah students that checks the plan as you build it. Our team won the Goldman Sachs Choice Award.',
     points: [
-      'An LLC that lets my family collectively invest in stocks through a shared platform.',
-      'Built the web app with the Claude API and React.',
-      'Used Higgsfield to generate the video and imagery on the site, making the experience feel immersive rather than like a typical finance dashboard.',
+      'Built the React front end: the plans dashboard, a drag-and-drop plan editor, course search, and prerequisite warnings that explain what to take first.',
+      "Added Rate My Professors ratings for each course's recent instructors and led a UI overhaul for the final release.",
+      'Worked with a team of four on a FastAPI and Supabase backend that serves the parsed U of U course catalog, auth, and saved plans.',
+      'Received the Goldman Sachs Choice Award for the project in December 2026.',
     ],
-    stack: ['Claude API', 'React', 'Higgsfield AI'],
+    stack: ['React', 'Vite', 'FastAPI', 'Supabase'],
   },
   {
     id: 'tateai',
@@ -53,53 +73,70 @@ export const projects = [
     org: 'TateAI',
     role: 'AI study assistant',
     url: 'https://tate-ai-lovat.vercel.app/',
-    start: '2025-12',
-    end: '2025-12',
-    impact: 'A voice-first AI tutor that answers from a student’s own course material instead of the open web.',
+    start: '2026-09',
+    end: '2026-09',
+    impact: "A voice-first AI tutor that answers from a student's own course material, now live with Stripe subscription payments.",
     points: [
-      'Study assistant with real-time speech transcription for low-latency voice conversation with an AI tutor.',
-      'Combined speech-to-text with context-aware prompting scoped to a student’s own course material.',
+      "Built and deployed a voice-first AI tutor that answers from each student's own course material.",
+      'Verified Stripe webhook signatures and re-read subscription state on each event so duplicate or out-of-order events cannot corrupt billing.',
+      'Secured user data with Supabase auth and row-level security, and metered every Claude call against daily and monthly cost limits by plan.',
     ],
-    stack: ['Python', 'React', 'Speech APIs'],
+    stack: ['TypeScript', 'React', 'Supabase', 'Stripe', 'Claude API'],
   },
   {
-    id: 'degreemap',
+    id: 'animus',
     track: 'project',
-    org: 'DegreeMap',
-    role: 'Capstone Project — Front-End Developer',
-    start: '2026-08',
-    end: null,
-    impact: 'A degree planner students actually want to use: drag courses into semesters and prerequisites police themselves.',
+    org: 'Animus',
+    role: 'Social wellness challenge app',
+    when: '2026 – Present',
+    impact: 'A fantasy league for self-improvement: friends compete in two-week seasons by completing a daily ritual, with photo proof.',
     points: [
-      'Built the React front end for a degree-planning app: login, dashboard, and a drag-and-drop plan editor for placing courses into semesters.',
-      'Implemented prerequisite locking against the parsed course catalog, plus page-transition and micro-interaction animation work throughout.',
-      'Paired with a 4-person team building the FastAPI and Supabase backend that serves the course catalog, auth, and progress tracking.',
+      'Built a React Native app where friends compete in daily health challenges with photo proof; submitted to Google Play for launch review.',
+      'Automated seasons with a Postgres cron job that calls a Supabase edge function every 15 minutes.',
+      'Wrote a documented 23-check test of the permissions model.',
+      'Built with Claude Code through my agent team: builders open pull requests, a reviewer checks them, and I merge.',
     ],
-    stack: ['React', 'FastAPI', 'Supabase', 'Framer Motion'],
+    stack: ['React Native', 'Expo', 'Supabase', 'Postgres'],
+  },
+  {
+    id: 'agents',
+    track: 'project',
+    org: 'Agent team',
+    role: '18-agent engineering and marketing system',
+    when: '2026 – Present',
+    impact: 'An AI team that writes code through pull requests I review, and markets what it builds.',
+    points: [
+      'Designed and run 18 single-purpose AI agents: an orchestrator routes each request to a project lead, who splits work among builders, reviewers, and specialists.',
+      'Two engineering teams (Animus and Bookshelf) where builder agents call Claude Code to open pull requests on GitHub, a reviewer agent checks each one, and nothing merges without my sign-off.',
+      'A marketing team (strategy, research, copy, design, and posting agents) that ships 3-4 posts a week.',
+      'Rebuilt the first, unstructured version into this role-based design, which cut wasted token spend and made output far more accurate and easier to manage.',
+    ],
+    stack: ['Claude Code', 'Grok', 'GitHub', 'Expo EAS'],
   },
 ];
 
 export const education = {
   school: 'University of Utah',
   degree: 'B.S. Software Development',
-  when: 'Expected December 2026',
+  when: 'December 2026',
   coursework: [
-    'Algorithms & Data Structures',
-    'Object-Oriented Programming',
-    'Web Development',
+    'Computer Security',
+    'Modern Cryptology',
     'Database Systems',
+    'Mobile App Development',
     'Human-Centered Design',
+    'Senior Capstone',
   ],
 };
 
 export const skills = [
-  { label: 'Languages', items: ['Python', 'JavaScript', 'Java', 'C#', 'SQL', 'HTML/CSS'] },
-  { label: 'Frameworks', items: ['React', '.NET', 'Node.js'] },
-  { label: 'Tools', items: ['Git', 'Firebase', 'Figma', 'Salesforce', 'Adobe Suite'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL'] },
+  { label: 'Web and backend', items: ['React', 'React Native', 'Node.js', '.NET', 'Postgres', 'Supabase', 'Stripe', 'Vercel'] },
+  { label: 'AI and tools', items: ['Claude API', 'Claude Code', 'Multi-agent orchestration', 'Git', 'GitHub', 'Expo EAS', 'Figma'] },
 ];
 
 export const about = [
-  'I work across the stack, but I’m most useful where engineering meets design — deciding how something should behave, then building it. At Milliman that means production C# inside a large existing codebase.',
-  'On DegreeMap it means owning the front end of a team capstone end to end: login through a drag-and-drop plan editor. On TateAI it means pairing speech recognition with prompting that actually knows the material.',
-  'I’m looking for a new grad software developer role where I can write code people actually use.',
+  "I like owning a problem end to end, from how something should behave to the code that ships it. At Milliman that meant production C# inside a large codebase traders use every day.",
+  'On DegreeMap it meant the whole front end of a team capstone, which won the Goldman Sachs Choice Award. On TateAI and Animus it means shipping real products with payments, auth, and scheduled jobs.',
+  "Most of my side projects are built with an AI agent team I designed: agents open pull requests through Claude Code, and I review and merge. I'm looking for a new grad software developer role where I can keep building things people use.",
 ];

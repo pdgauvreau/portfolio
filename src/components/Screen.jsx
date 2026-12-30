@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { profile, experience, projects, education, skills, about } from '../data/resume.js';
+import { profile, experience, earlierExperience, projects, education, skills, about } from '../data/resume.js';
+import { agentNodes, agentEdges } from '../data/agents.js';
 import { formatRange, isCurrent } from '../lib/time.js';
 import { BentoTile } from './BentoTile.jsx';
 import { TileExpanded } from './TileExpanded.jsx';
 import { PhotoWall } from './PhotoWall.jsx';
 import { VideoLoop } from './VideoLoop.jsx';
-import { ScrubVideo } from './ScrubVideo.jsx';
-import { SiteFrame } from './SiteFrame.jsx';
+import { AnimusDeck } from './AnimusDeck.jsx';
 import { VoicePreview } from './VoicePreview.jsx';
 import { TalkDemo } from './TalkDemo.jsx';
 import { SystemDiagram } from './SystemDiagram.jsx';
@@ -16,7 +16,8 @@ import { ResumePaper, ResumeViewer } from './ResumePreview.jsx';
 const EASE = [0.16, 1, 0.3, 1];
 
 const milliman = experience.find((item) => item.id === 'milliman');
-const highland = projects.find((item) => item.id === 'highlandllc');
+const animus = projects.find((item) => item.id === 'animus');
+const agents = projects.find((item) => item.id === 'agents');
 const tateai = projects.find((item) => item.id === 'tateai');
 const degreemap = projects.find((item) => item.id === 'degreemap');
 
@@ -58,6 +59,7 @@ function ProjectDetail({ item, extra }) {
   return (
     <>
       <p className="tile-expanded-role">{item.role}</p>
+      {item.award && <p className="award-badge tile-expanded-award">{item.award}</p>}
       {item.impact && <p className="tile-expanded-impact">{item.impact}</p>}
       <Points items={item.points} />
       <Stack tags={item.stack} />
@@ -94,11 +96,26 @@ const TILES = [
             <div className="fact">
               <p className="eyebrow">Education</p>
               <p className="fact-value">
-                {education.school} — {education.degree}
+                {education.school} · {education.degree}
               </p>
               <p className="fact-note">
                 {education.when} · {education.coursework.join(' · ')}
               </p>
+            </div>
+            <div className="fact">
+              <p className="eyebrow">Earlier experience</p>
+              <ul className="earlier-list">
+                {earlierExperience.map((job) => (
+                  <li key={job.org}>
+                    <p className="fact-value">
+                      {job.org} · {job.role}
+                    </p>
+                    <p className="fact-note">
+                      {job.when} · {job.note}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
             {skills.map((group) => (
               <div className="fact" key={group.label}>
@@ -117,10 +134,11 @@ const TILES = [
     closed: {
       eyebrow: `Project · ${formatRange(degreemap.start, degreemap.end)}`,
       title: degreemap.org,
+      badge: degreemap.award,
       teaser: degreemap.role,
       tags: degreemap.stack,
       mediaPlacement: 'top',
-      media: <VideoLoop src="media/degreemap.mp4" poster="media/degreemap-poster.jpg" playback="hover" speed={1.5} pan />,
+      media: <VideoLoop src="media/degreemap.mp4" poster="media/degreemap-poster.jpg" playback="hover" speed={1.25} pan />,
     },
     expanded: {
       eyebrow: `Project · ${formatRange(degreemap.start, degreemap.end)}${isCurrent(degreemap.start, degreemap.end) ? ' · Current' : ''}`,
@@ -130,7 +148,7 @@ const TILES = [
           ref={ref}
           src="media/degreemap.mp4"
           poster="media/degreemap-poster.jpg"
-          speed={1.5}
+          speed={1}
           loop={false}
           onEnded={onEnded}
           className="hero-video"
@@ -183,19 +201,47 @@ const TILES = [
     },
   },
   {
-    id: 'highland',
-    area: 'highland',
+    id: 'animus',
+    area: 'animus',
     closed: {
       eyebrow: 'Project',
-      title: highland.org,
-      teaser: highland.role,
-      media: <ScrubVideo src="media/highland-scrub.mp4" poster="media/highland-poster.jpg" />,
+      title: animus.org,
+      teaser: animus.role,
+      mediaPlacement: 'top',
+      media: <AnimusDeck compact />,
     },
     expanded: {
+      eyebrow: `Project · ${animus.when}`,
+      title: animus.org,
+      aside: (
+        <div className="diagram-panel">
+          <AnimusDeck />
+          <p className="site-frame-caption">Illustrative · a season's 14 cards fill as they're played · tap a card</p>
+        </div>
+      ),
+      body: <ProjectDetail item={animus} />,
+    },
+  },
+  {
+    id: 'agents',
+    area: 'agents',
+    closed: {
       eyebrow: 'Project',
-      title: highland.org,
-      aside: <SiteFrame url={highland.url} title="Highland Investments live site" poster="media/highland-poster.jpg" />,
-      body: <ProjectDetail item={highland} />,
+      title: agents.org,
+      teaser: agents.role,
+      mediaPlacement: 'top',
+      media: <SystemDiagram compact nodes={agentNodes} edges={agentEdges} />,
+    },
+    expanded: {
+      eyebrow: `Project · ${agents.when}`,
+      title: agents.org,
+      aside: (
+        <div className="diagram-panel">
+          <SystemDiagram nodes={agentNodes} edges={agentEdges} proto={null} initial="orchestrator" />
+          <p className="site-frame-caption">Simplified · 18 agents grouped by role · select a node</p>
+        </div>
+      ),
+      body: <ProjectDetail item={agents} />,
     },
   },
   {
@@ -252,7 +298,7 @@ export function Screen() {
     <div className="screen">
       <header className="screen-header">
         <p className="screen-name">{profile.name}</p>
-        <p className="eyebrow">{profile.location} · Graduating December 2026 · Open to new grad roles</p>
+        <p className="eyebrow">{profile.location} · B.S. Software Development, Dec 2026 · Open to new grad roles</p>
       </header>
 
       <motion.div className="bento-grid" variants={gridVariants} initial="hidden" animate="shown">
