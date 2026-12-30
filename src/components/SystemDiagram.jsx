@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useHoverRamp } from '../lib/useHoverRamp.js';
 
 // Illustrative only — a simplified picture of a risk-modeling platform, not Milliman's
@@ -15,6 +15,7 @@ const NODES = [
     id: 'engine',
     label: 'Risk engine',
     tag: 'C# · .NET',
+    core: true,
     x: 210,
     y: 120,
     about:
@@ -47,11 +48,12 @@ const EDGES = [
   { from: [210, 120], to: [360, 195], c: [300, 195], nodes: ['engine', 'workers'], back: true },
 ];
 
-const PACKETS = EDGES.flatMap((edge, e) => [
-  { edge: e, offset: 0, dir: 1 },
-  { edge: e, offset: 0.5, dir: 1 },
-  ...(edge.back ? [{ edge: e, offset: 0.25, dir: -1 }] : []),
-]);
+const packetsFor = (edges) =>
+  edges.flatMap((edge, e) => [
+    { edge: e, offset: 0, dir: 1 },
+    { edge: e, offset: 0.5, dir: 1 },
+    ...(edge.back ? [{ edge: e, offset: 0.25, dir: -1 }] : []),
+  ]);
 
 const pointAt = ({ from, to, c }, u) => [
   (1 - u) ** 2 * from[0] + 2 * (1 - u) * u * c[0] + u ** 2 * to[0],
@@ -59,15 +61,25 @@ const pointAt = ({ from, to, c }, u) => [
 ];
 
 /**
- * Animated service diagram: packets travel the TCP links between services. Compact mode
+ * Animated service diagram: packets travel the links between nodes. Compact mode
  * (card face) is label-free and speeds up while its tile is hovered; the full mode
- * labels every node and explains whichever one is selected.
+ * labels every node and explains whichever one is selected. Defaults to the Milliman
+ * picture; pass `nodes`, `edges`, `proto` and `initial` to draw another system.
  */
-export function SystemDiagram({ compact = false, idleSpeed = 0.35, hoverSpeed = 1.2 }) {
+export function SystemDiagram({
+  compact = false,
+  idleSpeed = 0.35,
+  hoverSpeed = 1.2,
+  nodes = NODES,
+  edges = EDGES,
+  proto = { text: 'TCP', x: 285, y: 113 },
+  initial = 'engine',
+}) {
   const rootRef = useRef(null);
   const packetRefs = useRef([]);
   const speed = useRef(compact ? idleSpeed : 1);
-  const [selected, setSelected] = useState('engine');
+  const [selected, setSelected] = useState(initial);
+  const PACKETS = useMemo(() => packetsFor(edges), [edges]);
 
   useHoverRamp(rootRef, {
     idle: compact ? idleSpeed : 1,
@@ -89,7 +101,7 @@ export function SystemDiagram({ compact = false, idleSpeed = 0.35, hoverSpeed = 
         const el = packetRefs.current[i];
         if (!el) return;
         const u = (progress + packet.offset) % 1;
-        const [x, y] = pointAt(EDGES[packet.edge], packet.dir > 0 ? u : 1 - u);
+        const [x, y] = pointAt(edges[packet.edge], packet.dir > 0 ? u : 1 - u);
         el.setAttribute('cx', x.toFixed(1));
         el.setAttribute('cy', y.toFixed(1));
         // Fade in and out at the ends so packets don't pop.
@@ -99,24 +111,24 @@ export function SystemDiagram({ compact = false, idleSpeed = 0.35, hoverSpeed = 
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [PACKETS, edges]);
 
   const active = (edge) => !compact && edge.nodes.includes(selected);
-  const current = NODES.find((n) => n.id === selected);
+  const current = nodes.find((n) => n.id === selected);
 
   return (
     <div className={`system${compact ? ' system-compact' : ''}`} ref={rootRef}>
       <svg viewBox="0 0 420 240" role={compact ? undefined : 'group'} aria-hidden={compact || undefined}>
-        {EDGES.map((edge, i) => (
+        {edges.map((edge, i) => (
           <path
             key={i}
             className={`system-edge${active(edge) ? ' is-active' : ''}`}
             d={`M${edge.from} Q${edge.c} ${edge.to}`}
           />
         ))}
-        {!compact && (
-          <text className="system-proto" x="285" y="113" textAnchor="middle">
-            TCP
+        {!compact && proto && (
+          <text className="system-proto" x={proto.x} y={proto.y} textAnchor="middle">
+            {proto.text}
           </text>
         )}
         {PACKETS.map((packet, i) => (
@@ -129,11 +141,11 @@ export function SystemDiagram({ compact = false, idleSpeed = 0.35, hoverSpeed = 
             }}
           />
         ))}
-        {NODES.map((node) =>
+        {nodes.map((node) =>
           (node.stack ?? [node.y]).map((y, k) => (
             <g
               key={`${node.id}-${k}`}
-              className={`system-node system-node-${node.id}${!compact && selected === node.id ? ' is-selected' : ''}`}
+              className={`system-node system-node-${node.id}${node.core ? ' system-node-core' : ''}${!compact && selected === node.id ? ' is-selected' : ''}`}
               transform={`translate(${node.x} ${y})`}
               {...(!compact && {
                 role: 'button',
@@ -150,12 +162,12 @@ export function SystemDiagram({ compact = false, idleSpeed = 0.35, hoverSpeed = 
               })}
             >
               {compact ? (
-                <circle r={node.id === 'engine' ? 11 : 7.5} />
+                <circle r={node.core ? 11 : 7.5} />
               ) : (
                 <>
                   <rect x="-48" y="-15" width="96" height="30" rx="8" />
                   <text y={node.tag ? -2 : 4} textAnchor="middle">
-                    {node.stack ? `Worker ${k + 1}` : node.label}
+                    {node.stack ? (node.stackLabels?.[k] ?? `Worker ${k + 1}`) : node.label}
                   </text>
                   {node.tag && (
                     <text className="system-tag" y="10" textAnchor="middle">

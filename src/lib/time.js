@@ -15,9 +15,9 @@ function label(ym) {
 
 /** Human range for a tile's meta line. */
 export function formatRange(start, end) {
-  if (end === null) return `${label(start)} — Present`;
+  if (end === null) return `${label(start)} – Present`;
   if (end === start) return label(start);
-  return `${label(start)} — ${label(end)}`;
+  return `${label(start)} – ${label(end)}`;
 }
 
 /** True when today falls inside the entry's range. */

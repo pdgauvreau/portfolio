@@ -42,7 +42,7 @@
   grid-template-areas:
     'myself myself degreemap tateai'
     'myself myself degreemap workexp'
-    'highland highland resume resume';
+    'animus agents resume resume';
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
@@ -160,7 +160,8 @@
       'degreemap'
       'tateai'
       'workexp'
-      'highland'
+      'animus'
+      'agents'
       'resume';
   }
 
@@ -1234,8 +1235,8 @@
   transition: stroke 0.3s var(--ease), fill 0.3s var(--ease);
 }
 
-.system-node-engine circle,
-.system-node-engine rect {
+.system-node-core circle,
+.system-node-core rect {
   stroke: var(--spot);
 }
 
@@ -1396,4 +1397,162 @@
 
 .tile-aside-stacked .resume-pages {
   overflow: visible;
+}
+
+/* Animus deck ----------------------------------------------------------------------- */
+
+.animus {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--bg);
+}
+
+.animus-compact {
+  padding: 0.7rem 0.9rem;
+}
+
+.animus-mind { --pillar: #5b6ee1; }
+.animus-body { --pillar: #c8412b; }
+.animus-light { --pillar: #e0a526; }
+.animus-tribe { --pillar: #2f9e6b; }
+
+.animus-deck {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(0.3rem, 0.8vw, 0.75rem);
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.animus-card {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--bg-tile-raised);
+}
+
+.animus:not(.animus-compact) .animus-card {
+  cursor: pointer;
+}
+
+.animus:not(.animus-compact) .animus-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The fill rises from the bottom, like the app's liquid cards. */
+.animus-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pillar);
+  transform: translateY(101%);
+  transition: transform 0.9s var(--ease);
+}
+
+.animus-card.is-played .animus-fill {
+  transform: translateY(0);
+}
+
+/* On the card face, hovering the tile plays the deck one card after another. */
+.animus-compact .animus-fill {
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.tile:hover .animus-compact .animus-fill,
+.tile:focus-visible .animus-compact .animus-fill {
+  transform: translateY(0);
+}
+
+.animus-day {
+  position: absolute;
+  left: 0.3rem;
+  top: 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+}
+
+.animus-compact .animus-day {
+  display: none;
+}
+
+.animus-card.is-played .animus-day {
+  color: var(--paper);
+}
+
+.animus-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.animus-key::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  background: var(--pillar);
+  vertical-align: -0.05rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animus-fill {
+    transition: none;
+  }
+}
+
+/* Award badge ----------------------------------------------------------------------- */
+
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.award-badge::before {
+  content: '★';
+  font-size: 0.7rem;
+}
+
+.tile-expanded-award {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.earlier-list {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.diagram-panel .animus {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
 }
