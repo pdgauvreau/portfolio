@@ -5,11 +5,11 @@ import { motion } from 'framer-motion';
  * side by default, or the top with `mediaPlacement="top"` for tall, narrow tiles.
  * Its box is tagged so the expanded view can grow out of it.
  */
-export function BentoTile({ id, onOpen, eyebrow, title, badge, teaser, tags, media, mediaPlacement = 'side', className = '' }) {
+export function BentoTile({ id, onOpen, eyebrow, title, badge, teaser, tags, media, mediaPlacement = 'side', half = false, className = '' }) {
   return (
     <motion.div
       layout="position"
-      className={`tile${media ? ` tile-with-media tile-media-${mediaPlacement}` : ''} ${className}`}
+      className={`tile${media ? ` tile-with-media tile-media-${mediaPlacement}` : ''}${half ? ' tile-half' : ''} ${className}`}
       role="button"
       tabIndex={0}
       onClick={() => onOpen(id)}

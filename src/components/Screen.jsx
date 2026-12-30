@@ -75,6 +75,9 @@ function ProjectDetail({ item, extra }) {
   );
 }
 
+// Tiles that pair up two to a row on phones (see the responsive bento rules in app.css).
+const HALF_ON_PHONE = new Set(['tateai', 'workexp', 'animus', 'agents']);
+
 /** One entry per tile: its grid area, closed-face copy, and expanded detail. */
 const TILES = [
   {
@@ -304,7 +307,7 @@ export function Screen() {
       <motion.div className="bento-grid" variants={gridVariants} initial="hidden" animate="shown">
         {TILES.map((tile) => (
           <motion.div variants={tileVariant} style={{ gridArea: tile.area }} key={tile.id}>
-            {openId !== tile.id && <BentoTile id={tile.id} onOpen={open} {...tile.closed} />}
+            {openId !== tile.id && <BentoTile id={tile.id} onOpen={open} half={HALF_ON_PHONE.has(tile.id)} {...tile.closed} />}
           </motion.div>
         ))}
       </motion.div>
