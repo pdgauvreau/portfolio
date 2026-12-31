@@ -61,7 +61,8 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 0.5rem;
-  padding: clamp(1.1rem, 2vw, 1.75rem);
+  --tile-pad: clamp(1.1rem, 2vw, 1.75rem);
+  padding: var(--tile-pad);
   background: var(--bg-tile);
   border: 2px solid var(--rule-strong);
   border-radius: 4px;
@@ -490,6 +491,38 @@
 
 .tile-short .tile-teaser {
   -webkit-line-clamp: 1;
+}
+
+/* Tablet and up: top media takes whatever height the copy leaves, so a title, award badge
+   or wrapped eyebrow never slides under it when a tile is short (laptop windows, 1024x768). */
+@media (min-width: 601px) {
+  .tile-media-top {
+    justify-content: flex-start;
+  }
+
+  .tile-media-top .tile-media,
+  .tile-short.tile-media-top .tile-media {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+    flex: 1 1 0;
+    min-height: 3rem;
+    height: auto;
+    margin: calc(0.6rem - var(--tile-pad)) calc(0.6rem - var(--tile-pad)) 0.35rem;
+  }
+}
+
+/* Narrower 4-column screens: give the side tiles' copy a wider column. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .tile-media-side {
+    padding-right: calc(60% + clamp(1rem, 1.5vw, 1.5rem));
+  }
+
+  .tile-media-side .tile-media {
+    width: calc(60% - 0.6rem);
+  }
 }
 
 /* Phone: media sits on top of the copy instead of beside it. Full-width tiles get a
