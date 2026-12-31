@@ -75,7 +75,7 @@ export const projects = [
     url: 'https://tate-ai-lovat.vercel.app/',
     start: '2026-09',
     end: '2026-09',
-    impact: "A voice-first AI tutor that answers from a student's own course material, now live with Stripe subscription payments.",
+    impact: "A voice-first AI tutor that answers from a student's own course material, with Stripe subscriptions built and running in test mode.",
     points: [
       "Built and deployed a voice-first AI tutor that answers from each student's own course material.",
       'Verified Stripe webhook signatures and re-read subscription state on each event so duplicate or out-of-order events cannot corrupt billing.',

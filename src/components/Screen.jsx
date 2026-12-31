@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { profile, experience, earlierExperience, projects, education, skills, about } from '../data/resume.js';
-import { agentNodes, agentEdges } from '../data/agents.js';
+import { animusFace, animusScreens } from '../data/evidence.js';
 import { formatRange, isCurrent } from '../lib/time.js';
 import { BentoTile } from './BentoTile.jsx';
 import { TileExpanded } from './TileExpanded.jsx';
 import { PhotoWall } from './PhotoWall.jsx';
 import { VideoLoop } from './VideoLoop.jsx';
-import { AnimusDeck } from './AnimusDeck.jsx';
-import { VoicePreview } from './VoicePreview.jsx';
-import { TalkDemo } from './TalkDemo.jsx';
+import { AppScreens, AppScreensFace } from './AppScreens.jsx';
+import { AgentWork, AgentWorkFace } from './AgentWork.jsx';
+import { SiteFrame } from './SiteFrame.jsx';
 import { SystemDiagram } from './SystemDiagram.jsx';
 import { ResumePaper, ResumeViewer } from './ResumePreview.jsx';
 
@@ -169,12 +169,12 @@ const TILES = [
       teaser: tateai.role,
       mediaPlacement: 'top',
       className: 'tile-short',
-      media: <VoicePreview />,
+      media: <img className="tate-face" src="media/tateai-live.webp" alt="" />,
     },
     expanded: {
       eyebrow: `Project · ${formatRange(tateai.start, tateai.end)}`,
       title: tateai.org,
-      aside: <TalkDemo />,
+      aside: <SiteFrame url={tateai.url} title="TateAI live site" poster="media/tateai-live.webp" />,
       body: <ProjectDetail item={tateai} />,
     },
   },
@@ -211,17 +211,13 @@ const TILES = [
       title: animus.org,
       teaser: animus.role,
       mediaPlacement: 'top',
-      media: <AnimusDeck compact />,
+      className: 'tile-short',
+      media: <AppScreensFace screens={animusFace.map((id) => animusScreens.find((screen) => screen.id === id))} />,
     },
     expanded: {
       eyebrow: `Project · ${animus.when}`,
       title: animus.org,
-      aside: (
-        <div className="diagram-panel">
-          <AnimusDeck />
-          <p className="site-frame-caption">Illustrative · a season's 14 cards fill as they're played · tap a card</p>
-        </div>
-      ),
+      aside: <AppScreens screens={animusScreens} caption="Recorded from the app · demo league" />,
       body: <ProjectDetail item={animus} />,
     },
   },
@@ -233,17 +229,13 @@ const TILES = [
       title: agents.org,
       teaser: agents.role,
       mediaPlacement: 'top',
-      media: <SystemDiagram compact nodes={agentNodes} edges={agentEdges} />,
+      className: 'tile-short',
+      media: <AgentWorkFace />,
     },
     expanded: {
       eyebrow: `Project · ${agents.when}`,
       title: agents.org,
-      aside: (
-        <div className="diagram-panel">
-          <SystemDiagram nodes={agentNodes} edges={agentEdges} proto={null} initial="orchestrator" />
-          <p className="site-frame-caption">Simplified · 18 agents grouped by role · select a node</p>
-        </div>
-      ),
+      aside: <AgentWork />,
       body: <ProjectDetail item={agents} />,
     },
   },
