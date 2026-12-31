@@ -16,7 +16,8 @@ export function SiteFrame({ url, title, poster }) {
     if (!view) return undefined;
     let settle;
     const measure = () => {
-      const { width, height } = view.getBoundingClientRect();
+      // Layout size, not the on-screen rect: the panel scales up as it opens.
+      const { clientWidth: width, clientHeight: height } = view;
       if (!width || !height) return;
       setBox((current) => ({ width, height, virtualHeight: current?.virtualHeight }));
       // Only commit a new page height once resizing stops (the grow-in, a window drag).

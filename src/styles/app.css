@@ -173,7 +173,7 @@
 
   .bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 21rem repeat(2, 15rem) 18rem 17rem;
+    grid-template-rows: 21rem repeat(3, 15rem) 17rem;
     grid-template-areas:
       'myself myself'
       'degreemap tateai'
@@ -1485,123 +1485,6 @@
   overflow: visible;
 }
 
-/* Animus deck ----------------------------------------------------------------------- */
-
-.animus {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
-  padding: clamp(1.25rem, 4vw, 3.5rem);
-  background: var(--bg);
-}
-
-.animus-compact {
-  padding: 0.7rem 0.9rem;
-}
-
-.animus-mind { --pillar: #5b6ee1; }
-.animus-body { --pillar: #c8412b; }
-.animus-light { --pillar: #e0a526; }
-.animus-tribe { --pillar: #2f9e6b; }
-
-.animus-deck {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: clamp(0.3rem, 0.8vw, 0.75rem);
-  width: 100%;
-  max-width: 40rem;
-  margin: 0 auto;
-}
-
-.animus-card {
-  position: relative;
-  aspect-ratio: 5 / 7;
-  overflow: hidden;
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  background: var(--bg-tile-raised);
-}
-
-.animus:not(.animus-compact) .animus-card {
-  cursor: pointer;
-}
-
-.animus:not(.animus-compact) .animus-card:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-/* The fill rises from the bottom, like the app's liquid cards. */
-.animus-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--pillar);
-  transform: translateY(101%);
-  transition: transform 0.9s var(--ease);
-}
-
-.animus-card.is-played .animus-fill {
-  transform: translateY(0);
-}
-
-/* On the card face, hovering the tile plays the deck one card after another. */
-.animus-compact .animus-fill {
-  transition-delay: calc(var(--i) * 45ms);
-}
-
-.tile:hover .animus-compact .animus-fill,
-.tile:focus-visible .animus-compact .animus-fill {
-  transform: translateY(0);
-}
-
-.animus-day {
-  position: absolute;
-  left: 0.3rem;
-  top: 0.2rem;
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  color: var(--ink-3);
-}
-
-.animus-compact .animus-day {
-  display: none;
-}
-
-.animus-card.is-played .animus-day {
-  color: var(--paper);
-}
-
-.animus-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.animus-key::before {
-  content: '';
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-right: 0.4rem;
-  border-radius: 2px;
-  background: var(--pillar);
-  vertical-align: -0.05rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animus-fill {
-    transition: none;
-  }
-}
-
 /* Award badge ----------------------------------------------------------------------- */
 
 .award-badge {
@@ -1636,9 +1519,294 @@
   gap: 0.5rem;
 }
 
-.diagram-panel .animus {
+/* TateAI tile — the live site's front page ------------------------------------------ */
+
+.tate-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+/* App screens — real recordings in a phone, with a list to pick from ------------------ */
+
+.screens-face {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0;
+  background: #0a0a0a;
+}
+
+.screens-face img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 7.5rem;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #3a3a3a;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.app-screens {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(4.5rem, 9vh, 6rem) clamp(1.25rem, 2.5vw, 2.5rem) clamp(1.25rem, 3vh, 2rem);
+}
+
+.app-screens-main {
   flex: 1 1 auto;
   min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.phone {
+  flex: 0 1 auto;
+  height: 100%;
+  max-height: 46rem;
+  aspect-ratio: 1290 / 2796;
+  padding: 0.45rem;
+  background: #0a0a0a;
+  border-radius: 2rem;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.5);
+}
+
+.phone video,
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 1.6rem;
+}
+
+.screen-list {
+  flex: 0 1 17rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-pick {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-left: 2px solid var(--rule);
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.screen-pick:hover,
+.screen-pick[aria-pressed='true'] {
+  color: var(--ink);
+  border-left-color: var(--ink);
+}
+
+.screen-pick:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.screen-pick-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.screen-pick-note {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+/* Only the stacked layout shows the note on its own line. */
+.screen-note {
+  display: none;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.tile-aside-stacked:has(.app-screens),
+.tile-aside-stacked:has(.agent-work) {
+  height: auto;
+  overflow: visible;
+}
+
+.tile-aside-stacked .app-screens {
+  height: auto;
+  padding: 0 clamp(1rem, 6vw, 5rem);
+}
+
+.tile-aside-stacked .app-screens-main {
+  flex-direction: column-reverse;
+}
+
+.tile-aside-stacked .phone {
+  height: auto;
+  width: min(17rem, 72vw);
+}
+
+.tile-aside-stacked .screen-list {
+  flex: none;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.tile-aside-stacked .screen-pick {
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+}
+
+.tile-aside-stacked .screen-pick[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+.tile-aside-stacked .screen-pick-note {
+  display: none;
+}
+
+.tile-aside-stacked .screen-note {
+  display: block;
+}
+
+.tile-aside-stacked .app-screens .site-frame-caption {
+  text-align: center;
+}
+
+/* Agent team — what it has shipped ----------------------------------------------------- */
+
+.work-face {
+  height: 100%;
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--bg-tile-raised);
+}
+
+.work-face ul {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   padding: 0;
-  background: transparent;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.work-face li {
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-face img {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.agent-work {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: clamp(4.5rem, 9vh, 6rem) clamp(1.5rem, 3vw, 3rem) 2rem;
+}
+
+.agent-work section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.agent-work h3 {
+  margin: 0;
+}
+
+.pr-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.pr-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pr-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pr-meta {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+
+.pr-added { color: #2b6b46; }
+.pr-removed { color: #a33420; }
+
+.post-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.post-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.agent-diagram {
+  height: 24rem;
+}
+
+.tile-aside-stacked .agent-work {
+  height: auto;
+  overflow: visible;
+  padding: 0 clamp(1rem, 6vw, 5rem);
+}
+
+@media (max-width: 600px) {
+  .work-face img {
+    display: none;
+  }
+
+  .post-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
